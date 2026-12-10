@@ -1,0 +1,8 @@
+{
+  "name": "Let-resQ",
+  "description": "AI-powered emergency response, disaster intelligence, and relief logistics platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

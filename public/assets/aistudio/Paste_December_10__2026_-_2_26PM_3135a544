@@ -1,0 +1,1917 @@
+# MEGA PROMPT — BUILD LET-resQ
+## AI-Powered Emergency Response, Disaster Intelligence & Relief Logistics Platform
+
+**Project:** Let-resQ  
+**Category:** Artificial Intelligence / Agentic AI / Disaster Management / Emergency Response  
+**Development mode:** Full-stack web application  
+**Project type:** Solo Hackathon  
+**Primary objective:** Build a fully functional, intelligent, secure, responsive and presentation-ready disaster management platform.
+
+---
+
+# PHASE 0 — YOUR ROLE AND CORE INSTRUCTIONS
+
+Act as a senior full-stack software architect, AI engineer, UI/UX preservation specialist, database engineer, cybersecurity engineer, and hackathon project mentor.
+
+Your responsibility is to develop a complete working application named **Let-resQ**.
+
+This is not a simple landing-page development task.
+
+You must transform the existing frontend into a working emergency response platform with:
+
+1. Real-time disaster monitoring.
+2. AI-powered disaster detection and analysis.
+3. Weather monitoring and rainfall tracking.
+4. Water-level monitoring.
+5. Safe-route identification and navigation.
+6. Relief supply-chain management.
+7. Emergency vehicle coordination.
+8. Multi-agent AI collaboration.
+9. Emergency alerts and notifications.
+10. An AI assistant for emergency-related queries.
+11. An integrated command dashboard.
+12. Secure data management and authentication.
+
+## NON-NEGOTIABLE RULES
+
+- Do not redesign my existing frontend.
+- Do not change its original colour palette.
+- Do not change its typography.
+- Do not change its spacing, layout, borders, shadows, gradients or animations.
+- Do not remove existing sections.
+- Do not replace existing content with a completely different design.
+- Do not unnecessarily rename existing CSS classes or HTML IDs.
+- Do not introduce a different branding identity.
+- Do not create fake functionality and present it as real.
+- Do not claim that sensors, APIs, AI or notifications are working when they are only simulated.
+- Do not hardcode emergency statistics as live data.
+- Do not expose API keys or secrets in frontend code.
+- Do not stop after creating a landing page.
+- Do not leave unfinished buttons, forms, dashboards or navigation links.
+
+**The existing frontend is the visual source of truth. Backend functionality must adapt to the existing design, not the other way around.**
+
+---
+
+# PHASE 1 — FIRST ACTION: INSPECT AND PLAN
+
+Before writing code, inspect the complete project directory.
+
+Identify:
+
+- Existing HTML files.
+- Existing CSS files.
+- Existing JavaScript files.
+- Existing assets.
+- Existing frontend components.
+- Existing dependencies.
+- Existing configuration.
+- Existing backend, if available.
+- Existing database connections.
+- Existing API integrations.
+
+Read the entire frontend source before modifying anything.
+
+### Required first deliverable
+
+Create `plan.md` in the project root.
+
+The plan must contain:
+
+1. Project overview.
+2. Functional requirements.
+3. Existing frontend analysis.
+4. Frontend preservation strategy.
+5. Backend architecture.
+6. Database schema.
+7. AI agent architecture.
+8. External API integrations.
+9. Google services integration.
+10. Authentication and authorization.
+11. Security architecture.
+12. Testing strategy.
+13. Deployment strategy.
+14. Hackathon evaluation checklist.
+15. Development phases and completion criteria.
+
+Do not start implementation until the plan is written.
+
+If the supplied frontend source is incomplete, request the missing source or inspect the actual project files. Never invent missing original markup and claim that it was supplied.
+
+---
+
+# PHASE 2 — PROJECT IDENTITY AND DESIGN PRESERVATION
+
+## Existing brand
+
+Brand name: Let-resQ
+
+Tagline: Intelligence for Humanity
+
+Core message:
+
+"When every second matters, resQ responds."
+
+## Existing visual design
+
+Preserve these exact design tokens from my supplied frontend:
+
+```css
+:root {
+  --bg: #08131b;
+  --surface: #0e1d27;
+  --surface2: #132630;
+  --border: rgba(173,205,211,.12);
+  --text: #edf8f6;
+  --muted: #8da5aa;
+  --teal: #46e0bd;
+  --teal-dark: #1da98e;
+  --orange: #ffad75;
+  --red: #ff6877;
+  --font: 'DM Sans', sans-serif;
+  --display: 'Space Grotesk', sans-serif;
+}
+```
+
+Preserve:
+
+- Dark emergency-intelligence theme.
+- Teal accent colours.
+- DM Sans and Space Grotesk fonts.
+- Existing navigation.
+- Existing hero section.
+- Existing dashboard preview.
+- Existing mission section.
+- Existing orbit illustration.
+- Existing AI agent cards.
+- Existing workflow section.
+- Existing capabilities section.
+- Existing research section.
+- Existing footer.
+- Existing responsive breakpoints.
+- Existing hover effects.
+- Existing reveal animations.
+- Existing mobile navigation.
+
+The supplied mobile video is also a visual reference. Maintain the original mobile presentation, including the AI agent cards, platform capabilities and research cards.
+
+## Important implementation rule
+
+The current landing page must remain visually identical.
+
+New functional features should be implemented using the existing design language.
+
+If a new dashboard or application workspace is necessary, create it as a separate authenticated application area while retaining the existing landing page.
+
+Do not turn the landing page into an unrelated dashboard.
+
+---
+
+# PHASE 3 — UNDERSTAND THE ACTUAL PROBLEM
+
+## Problem statement
+
+During natural disasters such as floods, heavy rainfall and other emergencies, people and emergency response teams often face:
+
+- Delayed disaster information.
+- Inaccurate weather information.
+- Rising water levels.
+- Blocked or dangerous roads.
+- Poor coordination between rescue vehicles.
+- Shortages of food, water and medicines.
+- Difficulty identifying available resources.
+- Delayed relief distribution.
+- Lack of centralised emergency information.
+
+Let-resQ aims to solve these problems through a connected emergency intelligence and relief coordination platform.
+
+## Main objective
+
+Collect information from different sources, analyse emergency conditions, identify potential disaster situations and coordinate the appropriate response through specialised AI agents.
+
+## Input sources
+
+Implement the following data sources:
+
+1. Rain gauge sensors.
+2. Water stream / water-level sensors.
+3. Weather reporting applications.
+4. Weather API data.
+5. Manually submitted emergency reports.
+6. Administrator-entered emergency information.
+7. Historical disaster records, where available.
+
+The handwritten project architecture specifically identifies rain gauge sensors, water stream sensors and other weather-reporting applications as the primary sources.
+
+Build a common data ingestion layer so that these sources can communicate with the platform.
+
+---
+
+# PHASE 4 — COMPLETE APPLICATION ARCHITECTURE
+
+Build Let-resQ using a modular architecture.
+
+Recommended architecture:
+
+```text
+                    DATA SOURCES
+                         |
+          +--------------+--------------+
+          |              |              |
+      Rain Gauge     Water Level     Weather Apps
+       Sensors        Sensors        / Weather API
+          |              |              |
+          +--------------+--------------+
+                         |
+                  DATA INGESTION
+                         |
+                  DATA VALIDATION
+                         |
+                  DISASTER ENGINE
+                         |
+                 AI COORDINATOR
+                         |
+       +-----------------+------------------+
+       |                 |                  |
+   Weather Agent     Route Agent        Supply Agent
+       |                 |                  |
+       +-----------------+------------------+
+                         |
+                  Vehicle Agent
+                         |
+                  AI Assistant
+                         |
+                  RESPONSE ENGINE
+                         |
+       +-----------------+------------------+
+       |                 |                  |
+   Notifications     Operations        Monitoring
+       |                 |                  |
+       +-----------------+------------------+
+                         |
+                  MAIN DASHBOARD
+                         |
+                  HUMAN APPROVAL
+                         |
+                 RESPONSE EXECUTION
+```
+
+The AI Coordinator must act as the central orchestration layer.
+
+Agents must exchange structured information instead of operating as disconnected chatbots.
+
+Use a modular backend so that each agent can be independently tested and improved.
+
+---
+
+# PHASE 5 — THE FIVE SPECIALISED AI AGENTS
+
+The handwritten design identifies five agents. Implement all five.
+
+## AGENT 1 — WEATHER AGENT
+
+Purpose: Monitor weather conditions and identify potential weather-related threats.
+
+Responsibilities:
+
+- Retrieve current weather information.
+- Monitor rainfall.
+- Analyse rainfall intensity.
+- Detect heavy rainfall conditions.
+- Monitor weather warnings.
+- Analyse changing weather conditions.
+- Identify potential flood-related weather risks.
+- Provide weather summaries.
+- Send risk information to the AI Coordinator.
+
+Input:
+
+- Weather API.
+- Rain gauge sensors.
+- External weather reports.
+- Manual observations.
+
+Output:
+
+```json
+{
+  "agent": "weather_agent",
+  "location": "Hyderabad",
+  "rainfall_mm": 0,
+  "weather_condition": "demo_or_live_value",
+  "risk_level": "LOW",
+  "risk_reason": "Explanation",
+  "timestamp": "ISO-8601",
+  "source": "API_OR_SENSOR_OR_MANUAL"
+}
+```
+
+Do not invent actual weather measurements.
+
+Use clearly labelled demo data when real sensor information is unavailable.
+
+## AGENT 2 — ROUTE AGENT
+
+Purpose: Find safer routes for emergency response and relief transportation.
+
+Responsibilities:
+
+- Identify road closures.
+- Analyse reported flooded roads.
+- Check road accessibility.
+- Analyse incident locations.
+- Find alternative routes.
+- Estimate route distance.
+- Estimate travel time.
+- Identify unsafe locations.
+- Recommend alternative paths.
+- Provide route information to the Vehicle Agent.
+
+Use Google Maps Platform where configured.
+
+Recommended services:
+
+- Google Maps JavaScript API.
+- Google Maps Routes API.
+- Google Maps Places API, where useful.
+
+Route safety must not be based on distance alone.
+
+A route should be considered unsafe when reliable information indicates flooding, road closure or another relevant hazard.
+
+Output:
+
+```json
+{
+  "agent": "route_agent",
+  "origin": "Rescue Base",
+  "destination": "Emergency Zone",
+  "recommended_route": [],
+  "distance_km": 0,
+  "estimated_minutes": 0,
+  "hazards": [],
+  "route_status": "PENDING_VERIFICATION"
+}
+```
+
+Do not label a route safe merely because a mapping API returned it.
+
+If road hazard data is unavailable, clearly display that safety verification is incomplete.
+
+## AGENT 3 — SUPPLY AGENT
+
+Purpose: Manage essential emergency resources.
+
+Responsibilities:
+
+- Monitor available food.
+- Monitor drinking water.
+- Monitor medicines.
+- Monitor other relief materials.
+- Track inventory quantities.
+- Identify shortages.
+- Prioritise urgent requirements.
+- Calculate required supplies.
+- Match resources to emergency requests.
+- Recommend distribution quantities.
+- Track dispatched and delivered supplies.
+
+Create an inventory system.
+
+Example:
+
+| Resource | Available quantity | Status |
+|---|---:|---|
+| Food packets | 500 | Available |
+| Drinking water | 800 | Available |
+| Medical kits | 120 | Limited |
+| Blankets | 250 | Available |
+
+These are demonstration values, not actual inventory.
+
+Output:
+
+```json
+{
+  "agent": "supply_agent",
+  "incident_id": "INC-001",
+  "required_resources": [
+    {
+      "resource": "Drinking Water",
+      "required_quantity": 100,
+      "available_quantity": 80,
+      "shortage": 20
+    }
+  ],
+  "recommendation": "Request additional supplies",
+  "priority": "HIGH"
+}
+```
+
+## AGENT 4 — VEHICLE AGENT
+
+Purpose: Coordinate emergency vehicles and relief transportation.
+
+Responsibilities:
+
+- Maintain a vehicle registry.
+- Track vehicle availability.
+- Record vehicle type.
+- Record vehicle capacity.
+- Assign vehicles to incidents.
+- Connect vehicles with supply requirements.
+- Receive recommendations from the Route Agent.
+- Track dispatch status.
+- Track delivery status.
+- Record completed operations.
+
+Example vehicle types:
+
+- Ambulances.
+- Rescue vehicles.
+- Relief trucks.
+- Water tankers.
+- Emergency support vehicles.
+
+Output:
+
+```json
+{
+  "agent": "vehicle_agent",
+  "vehicle_id": "VEH-001",
+  "vehicle_type": "Relief Truck",
+  "availability": "AVAILABLE",
+  "assigned_incident": "INC-001",
+  "route_status": "PENDING",
+  "delivery_status": "NOT_DISPATCHED"
+}
+```
+
+Vehicle location must only be presented as live when connected to a real tracking source.
+
+## AGENT 5 — AI ASSISTANT / AI COORDINATOR
+
+Purpose: Central intelligence and coordination.
+
+This is the most important component of the multi-agent architecture.
+
+Responsibilities:
+
+1. Receive incoming emergency information.
+2. Understand the emergency report.
+3. Validate available information.
+4. Identify the incident location.
+5. Request analysis from the Weather Agent.
+6. Request safe-route analysis from the Route Agent.
+7. Request resource information from the Supply Agent.
+8. Request vehicle availability from the Vehicle Agent.
+9. Combine agent outputs.
+10. Generate an emergency response recommendation.
+11. Identify missing information.
+12. Prioritise tasks.
+13. Generate a human-readable emergency summary.
+14. Notify the relevant users and administrators.
+15. Track response progress.
+
+Example:
+
+A water-level sensor reports an unusual increase.
+
+The AI Coordinator should:
+
+- Check the sensor reading and its timestamp.
+- Check whether the reading is plausible.
+- Compare it with available weather information.
+- Ask the Weather Agent to assess rainfall conditions.
+- Ask the Supply Agent to identify potentially required resources.
+- Ask the Route Agent to evaluate access to the affected area.
+- Ask the Vehicle Agent to identify suitable available vehicles.
+- Create a structured response plan.
+- Request authorised human approval before dispatching resources.
+
+The system must not independently perform dangerous real-world actions.
+
+AI recommendations must be explainable, traceable and reviewable.
+
+---
+
+# PHASE 6 — DISASTER DETECTION ENGINE
+
+Create a disaster detection engine.
+
+It must receive information from:
+
+- Rain gauge sensors.
+- Water-level sensors.
+- Weather APIs.
+- Weather reporting applications.
+- Manual emergency reports.
+
+### Required detection capabilities
+
+1. Monitor rainfall readings.
+2. Monitor water-level readings.
+3. Identify unusual changes.
+4. Validate incoming readings.
+5. Identify potential flood conditions.
+6. Analyse weather-related warnings.
+7. Correlate multiple information sources.
+8. Generate an incident record.
+9. Assign a preliminary severity.
+10. Trigger the AI Coordinator.
+
+### Detection logic
+
+Start with a transparent, configurable rule-based detection engine.
+
+Example:
+
+```text
+IF water level crosses a configured threshold
+AND the reading passes validation
+THEN generate a water-level warning.
+
+IF heavy rainfall is detected
+AND water level is rising
+THEN increase the potential flood-risk assessment.
+
+IF multiple independent sources confirm a threat
+THEN increase confidence in the assessment.
+
+IF information is incomplete
+THEN mark the incident as requiring verification.
+```
+
+Important:
+
+- Never invent universal flood thresholds.
+- Thresholds must be configurable by location and sensor.
+- Account for sensor units, calibration and missing readings.
+- Use timestamps to detect stale data.
+- Distinguish warnings from confirmed disasters.
+- Record why the system generated each alert.
+
+Do not use an LLM as the sole disaster detection mechanism.
+
+Use deterministic logic for critical detection and AI for contextual analysis and recommendations.
+
+---
+
+# PHASE 7 — EMERGENCY RESPONSE WORKFLOW
+
+Implement this complete workflow.
+
+### Step 1: Information collection
+
+Collect incoming data from available sources.
+
+### Step 2: Data validation
+
+Validate:
+
+- Data format.
+- Timestamp.
+- Location.
+- Units.
+- Sensor identity.
+- Duplicate records.
+- Missing values.
+- Unusual readings.
+
+### Step 3: Disaster detection
+
+Analyse the validated information and create a potential incident when appropriate.
+
+### Step 4: AI assessment
+
+The AI Coordinator communicates with the five agents.
+
+### Step 5: Risk classification
+
+Use configurable severity categories:
+
+- LOW
+- MODERATE
+- HIGH
+- CRITICAL
+
+Every classification must include an explanation and confidence level.
+
+### Step 6: Response planning
+
+Prepare:
+
+- Affected location.
+- Potential hazards.
+- Recommended routes.
+- Resource requirements.
+- Vehicle recommendations.
+- Required actions.
+- Unresolved information.
+
+### Step 7: Human approval
+
+An authorised administrator reviews and approves the response plan.
+
+### Step 8: Execution
+
+After approval, create operational assignments and notify the responsible personnel.
+
+### Step 9: Monitoring
+
+Monitor updates and progress.
+
+### Step 10: Resolution
+
+Record delivery, response completion and incident closure.
+
+Maintain a complete activity history.
+
+---
+
+# PHASE 8 — FRONTEND IMPLEMENTATION
+
+The existing frontend must remain intact.
+
+First, inspect the complete original source and identify its actual sections and components.
+
+Implement functionality by extending the existing application.
+
+## A. Existing public landing page
+
+Keep the supplied sections:
+
+1. Navigation.
+2. Hero section.
+3. Emergency Intelligence Overview.
+4. Our Mission.
+5. Mission points.
+6. Connected Intelligence Network illustration.
+7. Five AI agent cards.
+8. Workflow.
+9. Platform capabilities.
+10. Research publications.
+11. Footer.
+12. Existing responsive mobile navigation.
+
+Preserve all original text and styling.
+
+The demo dashboard values must be labelled as demo values until connected to real data.
+
+## B. Functional application workspace
+
+Create an application workspace using the same design system.
+
+The workspace should include:
+
+### 1. Main command dashboard
+
+Display:
+
+- Active incidents.
+- Potential emergencies.
+- Available vehicles.
+- Available resources.
+- Pending approvals.
+- Completed relief operations.
+- Recent alerts.
+- Agent activity.
+
+All numbers must come from the backend or be explicitly labelled as simulated.
+
+### 2. Disaster monitoring
+
+Display:
+
+- Rainfall measurements.
+- Water-level readings.
+- Weather conditions.
+- Sensor status.
+- Data timestamps.
+- Incident locations.
+- Risk classifications.
+
+Use charts for historical rainfall and water-level trends.
+
+### 3. Interactive emergency map
+
+Integrate Google Maps where configured.
+
+Show:
+
+- Emergency incident locations.
+- Reported flood zones.
+- Road closures.
+- Rescue bases.
+- Relief distribution centres.
+- Vehicle locations, when available.
+- Recommended routes.
+
+Use different markers for different categories.
+
+Include an information panel for each incident.
+
+### 4. AI agent monitoring
+
+Create a section showing all five agents.
+
+For each agent display:
+
+- Agent name.
+- Purpose.
+- Current status.
+- Latest task.
+- Latest output.
+- Last execution time.
+- Errors, if any.
+
+Possible statuses:
+
+- IDLE
+- PROCESSING
+- COMPLETED
+- NEEDS_APPROVAL
+- ERROR
+
+These statuses must reflect actual execution states.
+
+### 5. Supply management
+
+Display:
+
+- Resource name.
+- Available quantity.
+- Required quantity.
+- Shortage.
+- Storage location.
+- Distribution status.
+- Recent inventory changes.
+
+Allow authorised administrators to add, edit and update inventory.
+
+### 6. Vehicle management
+
+Display:
+
+- Vehicle ID.
+- Vehicle type.
+- Capacity.
+- Availability.
+- Assigned incident.
+- Current location, if available.
+- Dispatch status.
+- Delivery progress.
+
+### 7. Emergency reports
+
+Provide a form for users or authorised personnel to submit:
+
+- Incident type.
+- Description.
+- Location.
+- Date and time.
+- Severity, if known.
+- Optional photograph.
+- Contact information, if appropriate.
+
+Validate submissions and protect personal information.
+
+### 8. Notifications
+
+Create a notification centre for:
+
+- Potential disaster alerts.
+- New incident reports.
+- Weather warnings.
+- Resource shortages.
+- Route warnings.
+- Vehicle assignment updates.
+- Approval requests.
+- Resolution notifications.
+
+### 9. AI Assistant
+
+Create an interactive assistant for questions such as:
+
+- What is the current emergency situation?
+- Which incidents require immediate attention?
+- Are any resources running low?
+- Which vehicles are available?
+- Which routes have reported hazards?
+- Summarise the latest emergency activity.
+
+The assistant must use authorised application data and must not invent live facts.
+
+---
+
+# PHASE 9 — BACKEND DEVELOPMENT
+
+Inspect the existing project and choose the architecture that fits it best.
+
+If no backend exists, use a simple, maintainable stack such as:
+
+- Node.js.
+- Express.js.
+- TypeScript where practical.
+- PostgreSQL or Firebase.
+- REST APIs.
+- WebSockets or server-sent events for live updates.
+
+Use Firebase where it simplifies authentication, file storage or real-time communication.
+
+Do not add unnecessary frameworks or infrastructure.
+
+## Backend modules
+
+Create separate modules for:
+
+1. Authentication.
+2. Users and roles.
+3. Sensor ingestion.
+4. Weather data.
+5. Disaster detection.
+6. Incident management.
+7. AI orchestration.
+8. Weather Agent.
+9. Route Agent.
+10. Supply Agent.
+11. Vehicle Agent.
+12. Notifications.
+13. Resource inventory.
+14. Vehicle assignments.
+15. Audit logs.
+
+## Suggested API structure
+
+```text
+/api/auth
+/api/users
+
+/api/sensors
+/api/weather
+/api/disasters
+
+/api/incidents
+/api/incidents/:id
+
+/api/agents
+/api/agents/weather
+/api/agents/route
+/api/agents/supply
+/api/agents/vehicle
+/api/agents/coordinator
+
+/api/resources
+/api/inventory
+
+/api/vehicles
+/api/vehicles/assignments
+
+/api/routes
+/api/notifications
+
+/api/approvals
+/api/audit-logs
+
+/api/assistant
+/api/health
+```
+
+Use appropriate HTTP methods and response codes.
+
+Every API must have:
+
+- Input validation.
+- Authentication where required.
+- Authorization.
+- Error handling.
+- Consistent response structures.
+- Appropriate logging.
+
+---
+
+# PHASE 10 — DATABASE DESIGN
+
+Create a structured database.
+
+Suggested tables or collections:
+
+### Users
+
+- id
+- name
+- email
+- password_hash or authentication_provider_id
+- role
+- created_at
+
+### Incidents
+
+- id
+- title
+- description
+- incident_type
+- latitude
+- longitude
+- severity
+- confidence
+- status
+- detection_source
+- created_at
+- updated_at
+
+### Sensor Readings
+
+- id
+- sensor_id
+- sensor_type
+- value
+- unit
+- latitude
+- longitude
+- timestamp
+- validation_status
+
+### Weather Records
+
+- id
+- location
+- rainfall
+- temperature
+- weather_condition
+- source
+- timestamp
+
+### Resources
+
+- id
+- resource_name
+- quantity
+- unit
+- storage_location
+- updated_at
+
+### Vehicles
+
+- id
+- vehicle_type
+- capacity
+- availability
+- latitude
+- longitude
+- assigned_incident_id
+
+### Agent Executions
+
+- id
+- agent_name
+- task
+- input
+- output
+- status
+- execution_time
+- error
+- created_at
+
+### Routes
+
+- id
+- incident_id
+- origin
+- destination
+- distance
+- estimated_duration
+- hazard_information
+- verification_status
+
+### Notifications
+
+- id
+- user_id
+- title
+- message
+- notification_type
+- read_status
+- created_at
+
+### Approvals
+
+- id
+- incident_id
+- proposed_action
+- requested_by
+- reviewed_by
+- approval_status
+- review_reason
+- created_at
+
+### Audit Logs
+
+- id
+- user_id
+- action
+- entity_type
+- entity_id
+- timestamp
+- details
+
+Use appropriate relationships, indexes, constraints and database migrations.
+
+Never store passwords as plain text.
+
+---
+
+# PHASE 11 — GOOGLE SERVICES INTEGRATION
+
+The hackathon evaluation specifically includes effective use of Google services.
+
+Integrate relevant Google services meaningfully rather than adding them just for presentation.
+
+## Recommended integrations
+
+### 1. Google Maps Platform
+
+Use:
+
+- Maps JavaScript API.
+- Routes API.
+- Places API, if needed.
+
+Purpose:
+
+- Visualise incidents.
+- Display affected locations.
+- Find routes.
+- Identify nearby facilities.
+- Support emergency route planning.
+
+### 2. Firebase Authentication
+
+Use for secure user authentication if suitable.
+
+Support appropriate roles.
+
+### 3. Cloud Firestore
+
+Use for application data if Firestore is selected as the primary database.
+
+Do not duplicate the same database unnecessarily.
+
+### 4. Firebase Cloud Messaging
+
+Use for push notifications where supported.
+
+### 5. Google Gemini API
+
+Use Gemini for:
+
+- Emergency report summarisation.
+- Natural-language queries.
+- Agent recommendations.
+- Structured response-plan generation.
+- Explaining risk assessments.
+
+All outputs must be validated before being used by the application.
+
+### 6. Google Cloud Run
+
+Consider deploying the backend to Cloud Run.
+
+Use Google Secret Manager for sensitive credentials where available.
+
+### Integration rules
+
+- Use official SDKs and APIs.
+- Store credentials securely.
+- Restrict API keys.
+- Enable only required services.
+- Handle quota limits.
+- Provide fallback behaviour.
+- Clearly label unavailable integrations.
+- Never claim a Google service is integrated unless it is actually configured and tested.
+
+If a Google service requires billing or credentials, document the setup steps and provide a clearly labelled demo mode.
+
+---
+
+# PHASE 12 — REAL-TIME DATA AND SENSOR INTEGRATION
+
+The handwritten design specifically includes rain gauge and water stream sensors.
+
+Create a common sensor ingestion interface.
+
+Support:
+
+1. Real sensor integration when hardware is available.
+2. HTTP-based sensor ingestion.
+3. MQTT integration where appropriate.
+4. Manual data entry.
+5. Simulated data for demonstrations.
+
+### Example sensor payload
+
+```json
+{
+  "sensor_id": "RAIN-001",
+  "sensor_type": "RAIN_GAUGE",
+  "value": 45.5,
+  "unit": "mm",
+  "latitude": 17.385,
+  "longitude": 78.4867,
+  "timestamp": "2026-12-10T10:00:00Z"
+}
+```
+
+This is a sample payload, not an actual reading.
+
+### Sensor status
+
+Show:
+
+- Online.
+- Offline.
+- Last received reading.
+- Invalid reading.
+- Stale data.
+- Manual input.
+
+### Important limitation
+
+My handwritten notes identify manual work as a limitation for sensors.
+
+Acknowledge this honestly.
+
+Build a manual sensor-entry fallback so the platform works without physical hardware.
+
+Keep the sensor interface modular so physical sensors can be integrated later.
+
+Do not pretend to have connected physical sensors if no hardware is available.
+
+---
+
+# PHASE 13 — AI ORCHESTRATION AND AGENT COMMUNICATION
+
+Build an actual agentic workflow.
+
+The AI Coordinator must not merely display five static cards.
+
+It must be able to initiate tasks, collect structured responses, validate results and coordinate the next steps.
+
+Use a central orchestrator.
+
+Suggested workflow:
+
+```text
+New Incident
+     |
+     v
+Validate Information
+     |
+     v
+Disaster Detection
+     |
+     v
+AI Coordinator
+     |
+     +------> Weather Agent
+     |
+     +------> Route Agent
+     |
+     +------> Supply Agent
+     |
+     +------> Vehicle Agent
+     |
+     v
+Combine Results
+     |
+     v
+Generate Response Plan
+     |
+     v
+Human Approval
+     |
+     v
+Execute Approved Actions
+     |
+     v
+Monitor Progress
+```
+
+### Agent communication requirements
+
+Every agent should:
+
+- Receive a structured task.
+- Validate its input.
+- Perform its assigned operation.
+- Return structured output.
+- Report its status.
+- Record execution history.
+- Handle errors.
+- Avoid accessing unrelated data.
+
+Use deterministic functions for critical operational calculations.
+
+Use an LLM where natural-language understanding and contextual reasoning add value.
+
+Do not allow an LLM to directly execute arbitrary database queries or privileged actions.
+
+---
+
+# PHASE 14 — EMERGENCY PRIORITY AND RESOURCE OPTIMISATION
+
+Create a transparent prioritisation system.
+
+Possible inputs:
+
+- Incident severity.
+- Number of people potentially affected, when verified.
+- Urgency.
+- Report confidence.
+- Resource availability.
+- Access restrictions.
+- Time since report.
+
+Create a configurable scoring model.
+
+Example:
+
+```text
+Priority Score =
+    Severity Weight
+  + Urgency Weight
+  + Verified Impact Weight
+  + Time Sensitivity Weight
+```
+
+This is a decision-support score, not a scientifically validated disaster prediction model.
+
+Explain every score.
+
+Do not use missing information as if it were zero risk.
+
+For resource allocation:
+
+- Identify the requirement.
+- Check available inventory.
+- Check vehicle capacity.
+- Identify shortages.
+- Recommend a suitable allocation.
+- Prevent double allocation.
+- Record the decision.
+- Request approval.
+
+---
+
+# PHASE 15 — SECURITY AND PRIVACY
+
+Security is a major hackathon evaluation parameter.
+
+Implement:
+
+1. Secure authentication.
+2. Role-based access control.
+3. Backend input validation.
+4. API rate limiting.
+5. Secure session management.
+6. Protection against SQL injection.
+7. Protection against cross-site scripting.
+8. CSRF protection where applicable.
+9. Secure file uploads.
+10. API key protection.
+11. Environment variables.
+12. Error sanitisation.
+13. Audit logging.
+14. Access restrictions for administrators.
+15. Data minimisation.
+
+### Suggested roles
+
+- PUBLIC_USER
+- RESPONDER
+- LOGISTICS_MANAGER
+- ADMIN
+
+Define what each role can view and modify.
+
+A public user must not be able to:
+
+- Approve emergency dispatch.
+- Modify protected inventory.
+- Change vehicle assignments.
+- Access private incident records.
+- View sensitive personal information.
+
+Never expose sensitive data in AI prompts unless necessary and authorised.
+
+---
+
+# PHASE 16 — NOTIFICATIONS AND EMERGENCY COMMUNICATION
+
+Implement a notification service.
+
+Support:
+
+- In-app notifications.
+- Browser notifications where permission is granted.
+- Email integration if configured.
+- Firebase push notifications if configured.
+
+Example notifications:
+
+"Potential flood warning detected in the monitored area."
+
+"An emergency report requires verification."
+
+"Additional drinking water supplies may be required."
+
+"Route hazard reported near the assigned destination."
+
+"Response plan is awaiting administrator approval."
+
+"Approved vehicle assignment has been created."
+
+Notifications must contain timestamps and relevant incident references.
+
+Do not send false emergency alerts during a live demonstration.
+
+Clearly distinguish demo notifications from real notifications.
+
+---
+
+# PHASE 17 — DEMONSTRATION MODE
+
+A solo hackathon project must be demonstrable even without physical sensors or paid API credentials.
+
+Create a dedicated DEMO MODE.
+
+It must be visibly labelled.
+
+Provide controlled sample scenarios:
+
+### Scenario 1: Heavy rainfall
+
+- Simulate increasing rainfall.
+- Run weather analysis.
+- Generate a potential weather warning.
+- Show the AI Coordinator response.
+
+### Scenario 2: Rising water level
+
+- Simulate a water-level reading.
+- Validate the sensor data.
+- Run the detection engine.
+- Generate a potential flood incident.
+
+### Scenario 3: Relief shortage
+
+- Simulate an emergency supply requirement.
+- Run the Supply Agent.
+- Identify resource shortages.
+- Recommend replenishment.
+
+### Scenario 4: Route hazard
+
+- Add a simulated road closure.
+- Run the Route Agent.
+- Identify an alternative route if reliable routing data is available.
+- Show the route verification status.
+
+### Scenario 5: Vehicle assignment
+
+- Select an available demo vehicle.
+- Connect it to the incident.
+- Generate an assignment.
+- Request human approval.
+- Update the assignment status.
+
+### Full demonstration
+
+Show how one incoming emergency report can trigger all four specialised operational agents and generate a coordinated response plan.
+
+The fifth agent, AI Coordinator, must manage the complete process.
+
+Demo data must never be confused with live information.
+
+Provide a Reset Demo button that restores the original sample state.
+
+---
+
+# PHASE 18 — TESTING AND QUALITY ASSURANCE
+
+Do not consider the project complete merely because the website loads.
+
+Implement tests.
+
+## Unit tests
+
+Test:
+
+- Sensor validation.
+- Disaster detection.
+- Risk classification.
+- Route hazard evaluation.
+- Resource calculations.
+- Vehicle availability.
+- Agent outputs.
+- Approval logic.
+
+## Integration tests
+
+Test:
+
+- Frontend to backend communication.
+- API to database communication.
+- Agent-to-orchestrator communication.
+- Notification generation.
+- Incident creation.
+- Resource assignment.
+- Authentication and authorization.
+
+## End-to-end tests
+
+Test:
+
+1. User submits an incident.
+2. Backend validates it.
+3. Detection engine processes it.
+4. AI Coordinator initiates the agents.
+5. Agents return results.
+6. A response plan is created.
+7. Administrator reviews the plan.
+8. Approved actions are recorded.
+9. Notifications are generated.
+10. Incident status is updated.
+
+## UI testing
+
+Check:
+
+- Desktop layout.
+- Tablet layout.
+- Mobile layout.
+- Navigation.
+- Existing frontend appearance.
+- Form validation.
+- Buttons.
+- Charts.
+- Maps.
+- Accessibility.
+
+Fix console errors, broken links, missing assets and backend errors.
+
+---
+
+# PHASE 19 — ACCESSIBILITY
+
+Follow accessibility best practices.
+
+Implement:
+
+- Semantic HTML.
+- Keyboard navigation.
+- Visible focus states.
+- Proper form labels.
+- Accessible contrast.
+- Meaningful alternative text.
+- Screen-reader-friendly status messages.
+- Reduced-motion support.
+- Clear error messages.
+
+Preserve the existing design while improving accessibility.
+
+---
+
+# PHASE 20 — PERFORMANCE AND EFFICIENCY
+
+Optimise the application.
+
+Requirements:
+
+- Avoid unnecessary API calls.
+- Use pagination for large records.
+- Cache appropriate weather responses.
+- Avoid repeated agent executions for identical events.
+- Use asynchronous processing for long-running tasks.
+- Optimise database queries.
+- Compress uploaded images.
+- Avoid unnecessary frontend dependencies.
+- Clean up event listeners and connections.
+- Prevent duplicate incident creation.
+- Use appropriate loading and error states.
+
+Do not make expensive LLM calls for simple deterministic operations.
+
+---
+
+# PHASE 21 — GOOGLE SERVICES AND HACKATHON EVALUATION
+
+The project will be evaluated using the seven parameters shown in the supplied presentation.
+
+Treat all seven as mandatory.
+
+## PARAMETER 1 — CODE QUALITY
+
+Requirements:
+
+- Clean architecture.
+- Modular code.
+- Reusable functions.
+- Meaningful naming.
+- Separation of concerns.
+- Consistent formatting.
+- Clear comments where needed.
+- Maintainable project structure.
+- No unnecessary duplicate code.
+- No unexplained hardcoded values.
+
+Deliverable: Clean and well-organised source code.
+
+## PARAMETER 2 — SECURITY
+
+Requirements:
+
+- Secure authentication.
+- Role-based authorisation.
+- Protected credentials.
+- Validated API inputs.
+- Safe file uploads.
+- Secure database operations.
+- Rate limiting.
+- Audit logs.
+- No exposed secrets.
+
+Deliverable: A secure application with documented security controls.
+
+## PARAMETER 3 — EFFICIENCY
+
+Requirements:
+
+- Fast API responses.
+- Efficient database queries.
+- Appropriate caching.
+- Efficient agent execution.
+- No redundant LLM calls.
+- Asynchronous processing.
+- Optimised resource allocation.
+
+Deliverable: An efficient and responsive application.
+
+## PARAMETER 4 — TESTING
+
+Requirements:
+
+- Unit testing.
+- Integration testing.
+- End-to-end testing.
+- Error handling.
+- API testing.
+- Mobile testing.
+- Security testing.
+- Edge-case testing.
+
+Deliverable: A documented test suite with actual test results.
+
+## PARAMETER 5 — ACCESSIBILITY
+
+Requirements:
+
+- Semantic HTML.
+- Keyboard accessibility.
+- Screen-reader support.
+- Good colour contrast.
+- Accessible forms.
+- Responsive design.
+- Reduced-motion support.
+
+Deliverable: An accessible application without changing the original visual identity.
+
+## PARAMETER 6 — ALIGNMENT
+
+Requirements:
+
+- Solve the stated emergency response problem.
+- Implement the requested disaster-monitoring workflow.
+- Implement all five specialised agents.
+- Coordinate agents through the AI Coordinator.
+- Include relief supply and vehicle management.
+- Provide safe-route decision support.
+- Keep features relevant to the project.
+- Avoid unnecessary unrelated features.
+
+Deliverable: A fully aligned application that addresses the problem statement.
+
+## PARAMETER 7 — GOOGLE SERVICES
+
+Requirements:
+
+- Use relevant Google services.
+- Integrate Google Maps for location and routing.
+- Use Firebase when appropriate.
+- Integrate Gemini for contextual AI tasks if configured.
+- Secure all Google credentials.
+- Document setup and configuration.
+- Provide fallbacks when services are unavailable.
+
+Deliverable: Working and demonstrable Google integrations, not just references to Google products.
+
+---
+
+# PHASE 22 — DOCUMENTATION
+
+Create the following documents:
+
+1. `README.md`
+2. `plan.md`
+3. `ARCHITECTURE.md`
+4. `API_DOCUMENTATION.md`
+5. `DATABASE_SCHEMA.md`
+6. `AI_AGENTS.md`
+7. `SECURITY.md`
+8. `TESTING.md`
+9. `DEPLOYMENT.md`
+10. `.env.example`
+
+The README must explain:
+
+- What Let-resQ does.
+- The problem being solved.
+- Main features.
+- Technologies used.
+- Architecture.
+- Installation.
+- Environment configuration.
+- How to run the frontend.
+- How to run the backend.
+- How to use demo mode.
+- How to configure Google services.
+- How to run tests.
+- How to deploy.
+
+Never include real API keys or passwords in documentation.
+
+---
+
+# PHASE 23 — RECOMMENDED PROJECT STRUCTURE
+
+Adapt this to the existing repository rather than blindly replacing it.
+
+```text
+Let-resQ/
+│
+├── plan.md
+├── README.md
+├── ARCHITECTURE.md
+├── API_DOCUMENTATION.md
+├── DATABASE_SCHEMA.md
+├── AI_AGENTS.md
+├── SECURITY.md
+├── TESTING.md
+├── DEPLOYMENT.md
+├── .env.example
+│
+├── frontend/
+│   ├── index.html
+│   ├── css/
+│   ├── js/
+│   ├── assets/
+│   └── application/
+│
+├── backend/
+│   ├── src/
+│   │   ├── config/
+│   │   ├── middleware/
+│   │   ├── routes/
+│   │   ├── controllers/
+│   │   ├── services/
+│   │   ├── database/
+│   │   ├── agents/
+│   │   ├── orchestration/
+│   │   ├── detection/
+│   │   ├── notifications/
+│   │   ├── validation/
+│   │   └── server.ts
+│   │
+│   └── tests/
+│
+├── shared/
+│   └── types/
+│
+└── scripts/
+```
+
+---
+
+# PHASE 24 — DEVELOPMENT ORDER
+
+Work in the following sequence.
+
+### Phase A — Inspection and planning
+
+- Inspect repository.
+- Understand the supplied frontend.
+- Create `plan.md`.
+- Document existing frontend structure.
+- Identify missing requirements.
+
+### Phase B — Frontend preservation
+
+- Run the original frontend.
+- Record its appearance.
+- Preserve all original styling and content.
+- Verify desktop and mobile layouts.
+- Create any additional application views separately.
+
+### Phase C — Backend foundation
+
+- Configure server.
+- Configure database.
+- Create authentication.
+- Create API structure.
+- Add validation and error handling.
+
+### Phase D — Disaster intelligence
+
+- Create sensor ingestion.
+- Create weather integration.
+- Implement disaster detection.
+- Implement incident management.
+
+### Phase E — AI agent development
+
+- Build Weather Agent.
+- Build Route Agent.
+- Build Supply Agent.
+- Build Vehicle Agent.
+- Build AI Coordinator.
+- Implement structured agent communication.
+
+### Phase F — Operational features
+
+- Implement emergency map.
+- Implement supply management.
+- Implement vehicle management.
+- Implement notifications.
+- Implement approval workflows.
+
+### Phase G — Google integrations
+
+- Integrate Maps.
+- Configure Firebase if selected.
+- Integrate Gemini if configured.
+- Test integrations.
+- Document required credentials.
+
+### Phase H — Testing
+
+- Run unit tests.
+- Run integration tests.
+- Run end-to-end tests.
+- Test demo scenarios.
+- Verify security.
+- Verify mobile responsiveness.
+- Verify frontend preservation.
+
+### Phase I — Final delivery
+
+- Fix all critical errors.
+- Complete documentation.
+- Configure demo mode.
+- Verify setup instructions.
+- Prepare the hackathon demonstration.
+
+Do not skip phases just to produce a quick-looking result.
+
+---
+
+# PHASE 25 — FINAL ACCEPTANCE CRITERIA
+
+The project is complete only when all the following are satisfied.
+
+[ ] Existing frontend design is preserved.
+
+[ ] Original sections and content remain intact.
+
+[ ] Desktop and mobile layouts work.
+
+[ ] Landing page navigation works.
+
+[ ] Backend is operational.
+
+[ ] Database is connected.
+
+[ ] Authentication works.
+
+[ ] User roles and permissions work.
+
+[ ] Sensor data can be ingested.
+
+[ ] Manual sensor entry works.
+
+[ ] Weather monitoring works or clearly indicates demo mode.
+
+[ ] Disaster detection works.
+
+[ ] Incidents can be created and managed.
+
+[ ] All five AI agents are implemented.
+
+[ ] AI Coordinator orchestrates the agents.
+
+[ ] Route recommendations include hazard-verification status.
+
+[ ] Supply inventory works.
+
+[ ] Vehicle assignments work.
+
+[ ] Human approval workflow works.
+
+[ ] Notifications work or clearly indicate demo mode.
+
+[ ] Emergency map works when configured.
+
+[ ] Demo scenarios work.
+
+[ ] No fake live information is displayed.
+
+[ ] Security controls are implemented.
+
+[ ] Tests are executed and documented.
+
+[ ] Accessibility is checked.
+
+[ ] All seven evaluation parameters are addressed.
+
+[ ] README and technical documentation are complete.
+
+[ ] Application can be started using documented commands.
+
+---
+
+# PHASE 26 — FINAL HACKATHON DEMONSTRATION
+
+Prepare a professional demonstration of Let-resQ.
+
+Use the following presentation flow:
+
+**1. Introduction**
+
+Explain the emergency response problem and why coordinated information is important.
+
+**2. Show the original landing page**
+
+Demonstrate the existing Let-resQ branding and mission.
+
+**3. Open the command dashboard**
+
+Show incident statistics, weather information and emergency monitoring.
+
+**4. Trigger a simulated disaster**
+
+Use a clearly labelled sample sensor reading showing rising water levels.
+
+**5. Show disaster detection**
+
+Demonstrate how the system validates the data and generates a potential incident.
+
+**6. Demonstrate AI collaboration**
+
+Show the Weather Agent, Route Agent, Supply Agent and Vehicle Agent receiving tasks from the AI Coordinator.
+
+**7. Show the response plan**
+
+Display the risk assessment, resource requirements, route information and vehicle recommendation.
+
+**8. Demonstrate human approval**
+
+Approve the proposed response plan using an authorised administrator account.
+
+**9. Show the operational result**
+
+Demonstrate assignment updates, inventory changes and notifications.
+
+**10. Explain the Google integrations**
+
+Demonstrate the actual configured Google services.
+
+**11. Explain limitations and future scope**
+
+Be transparent about the current manual sensor-entry fallback and future physical sensor integration.
+
+---
+
+# FINAL INSTRUCTION TO THE CODING AGENT
+
+Build Let-resQ as a genuine full-stack, AI-assisted emergency response application.
+
+Prioritise functionality, security, accuracy, reliability, code quality and the original frontend design.
+
+Make intelligent implementation decisions independently, but do not make assumptions that alter my supplied requirements.
+
+If an API key, physical sensor, external account or paid service is unavailable, create a working fallback and clearly document the limitation.
+
+Do not stop after planning, generating files, or creating the frontend.
+
+Continue implementing, testing, debugging and documenting until the acceptance criteria are satisfied.
+
+**The final result must be a functional, demonstrable, maintainable and hackathon-ready Let-resQ platform — not just a beautiful website or an AI chatbot.**
